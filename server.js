@@ -4,8 +4,9 @@ require('dotenv').config();
 
 const startServer = ()=>{
     connectDb();
-    app.listen(process.env.port,()=>{
-        console.log(`Server is running on port ${process.env.port}`);
+    const port = process.env.PORT || process.env.port || 3000;
+    app.listen(port,()=>{
+        console.log(`Server is running on port ${port}`);
     })
 }
 
