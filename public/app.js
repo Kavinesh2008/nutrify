@@ -346,7 +346,10 @@
         method: 'POST',
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
       });
-      if (!result?.token) throw new Error(result?.message || 'Sign in did not return a session token.');
+      if (!result?.token) {
+        const message = typeof result === 'string' ? result : result?.message;
+        throw new Error(message || 'The server did not return a sign-in session. Check the server logs and authentication configuration.');
+      }
       state.token = result.token;
       state.user = decodeToken(result.token);
       if (!state.user?.id || !state.user?.role) throw new Error('The sign-in response was not a valid session.');

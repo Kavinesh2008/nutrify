@@ -401,3 +401,34 @@ input::placeholder { color: #a4afa8; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Keep supporting text readable without letting it overpower headings. */
+.eyebrow, .side-label, .macro-caption, .catalog-count, .admin-badge,
+.inspiration-signoff, .workspace-footer { font-size: 10px; }
+.auth-topline, .text-button, .nav-link, .theme-toggle, .profile-copy strong,
+.today-label, .page-heading p, .catalog-intro p, .diary-toolbar p,
+.admin-intro p, .welcome-copy p, .macro-name, .macro-row strong,
+.macro-footer, .today-entry strong, .today-entry b, .inline-link,
+.filter-chip, .food-card-action, .date-picker, .diary-entry-copy strong,
+.diary-entry-nutrition strong, .form-section-title strong { font-size: 14px; }
+.auth-heading p, .story-copy > p { font-size: 15px; }
+.auth-form label, .admin-fields label, .track-modal label { font-size: 14px; }
+.auth-form input, .admin-fields input, .admin-fields select, .track-modal input,
+.search-box input, .date-picker input { font-size: 15px; }
+.button, .button-soft { font-size: 14px; }
+.form-feedback, .form-hint, .auth-privacy, .auth-copyright, .sidebar-tip p,
+.profile-copy small, .breadcrumb, .heading-date, .ring-center span,
+.calorie-legend span, .calorie-legend strong, .card-footnote, .empty-note p,
+.today-entry small, .food-type, .food-serving, .food-macro, .food-macro strong,
+.food-category, .food-calories, .diary-entry-copy span,
+.diary-entry-nutrition span, .form-section-title small, .nutrition-fields label span,
+.track-modal > p { font-size: 11px; }
+.food-card-title h3 { font-size: clamp(12px, 1.15vw, 14px); }
+@media (max-width: 540px) {
+  .food-card-title h3 { font-size: clamp(11px, 3vw, 13px); }
+  .food-serving { font-size: clamp(9px, 2.5vw, 11px); }
+  .food-macro { font-size: clamp(8px, 2.4vw, 10px); }
+  .food-macro strong { font-size: clamp(10px, 2.8vw, 11px); }
+  .food-type { font-size: 9px; }
+  .workspace-footer { font-size: 8px; }
+}

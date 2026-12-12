@@ -24,29 +24,37 @@ const register = (req,res)=>
 }
 
 const login = async(req,res)=>{
-    let userData = req.body;
+    const userData = req.body || {};
+    if(!userData.email || !userData.password){
+        return res.status(400).json({"message":"Email and password are required"});
+    }
+
     try{
-        let data = await userModel.findOne({email:userData.email});
-        if(data){
-            bcrypt.compare(userData.password,data.password,(err,success)=>{
-                if(success){
-                    jwt.sign({id:data._id,role:data.role,email:data.email},process.env.secret_key,(err,token)=>{
-                        if(!err){
-                            res.status(201).send({"message":"Token generated successfully","token":token});
-                        }else{
-                            res.send("Token generation failed");
-                        }
-                    })
-                }else{
-                    res.send("Password not valid");
-                }
-            })
-        }else{
-            res.send("Email not found");
+        const data = await userModel.findOne({email:userData.email});
+        if(!data){
+            return res.status(401).json({"message":"Email or password is not valid"});
         }
+
+        const passwordMatches = await bcrypt.compare(userData.password,data.password);
+        if(!passwordMatches){
+            return res.status(401).json({"message":"Email or password is not valid"});
+        }
+
+        if(!process.env.secret_key){
+            return res.status(500).json({"message":"Authentication is not configured. Set the secret_key environment variable."});
+        }
+
+        jwt.sign({id:data._id,role:data.role,email:data.email},process.env.secret_key,(err,token)=>{
+            if(err || !token){
+                console.error("Token generation failed",err);
+                return res.status(500).json({"message":"Could not create a sign-in session. Check the server authentication configuration."});
+            }
+            return res.status(200).json({"message":"Token generated successfully","token":token});
+        });
     }
     catch(err){
-        console.log(err);
+        console.error("Login failed",err);
+        return res.status(500).json({"message":"Unable to sign in right now"});
     }
 }
 
