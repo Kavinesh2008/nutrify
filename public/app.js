@@ -117,7 +117,7 @@
   function showApp() {
     $('#auth-screen').hidden = true;
     $('#app-shell').hidden = false;
-    const name = state.user?.name || state.user?.email?.split('@')[0] || 'Nourish member';
+    const name = state.user?.name || state.user?.email?.split('@')[0] || 'Nutrify member';
     const initial = name.trim().charAt(0).toUpperCase() || 'N';
     $('#profile-name').textContent = name;
     $('#profile-avatar').textContent = initial;
@@ -152,7 +152,7 @@
       overview: ['YOUR DAILY RHYTHM', 'A fresh start, <em>every day.</em>', "A little awareness goes a long way. Here's your day so far."],
       foods: ['A LIBRARY OF GOOD THINGS', 'Find your next <em>favorite.</em>', 'Everyday ingredients and nourishing bites, all in one place.'],
       diary: ['YOUR FOOD STORY', 'A day worth <em>noticing.</em>', 'A gentle look at the things that nourished you.'],
-      admin: ['CURATE THE LIBRARY', 'Make space for <em>good food.</em>', 'Add thoughtful food options for the Nourish community.']
+      admin: ['CURATE THE LIBRARY', 'Make space for <em>good food.</em>', 'Add thoughtful food options for the Nutrify community.']
     };
     const heading = headings[page] || headings.overview;
     $('#page-eyebrow').textContent = heading[0];
