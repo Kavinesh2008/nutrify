@@ -67,40 +67,27 @@
   </div>
 
   <div class="app-shell" id="app-shell" hidden>
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" data-page="overview"><span class="brand-mark">N</span><span>Nutrify</span></a>
-      <div class="side-label">YOUR SPACE</div>
-      <nav class="side-nav" id="main-nav" aria-label="Main navigation">
+    <header class="topbar">
+      <a class="brand topbar-brand" href="#" data-page="overview"><span class="brand-mark">N</span><span>Nutrify</span></a>
+      <nav class="top-nav" id="main-nav" aria-label="Main navigation">
         <button class="nav-link active" type="button" data-page="overview"><span class="nav-icon">⌂</span>Overview</button>
         <button class="nav-link" type="button" data-page="foods"><span class="nav-icon">◈</span>Food library</button>
         <button class="nav-link" type="button" data-page="diary"><span class="nav-icon">▤</span>Food diary</button>
         <button class="nav-link admin-link" type="button" data-page="admin" hidden><span class="nav-icon">＋</span>Add a food</button>
       </nav>
-      <div class="sidebar-bottom">
-        <div class="sidebar-tip">
-          <span class="tip-icon">✳</span>
-          <p>Small steps add up.<br><strong>Keep showing up.</strong></p>
-        </div>
+      <div class="topbar-right">
+        <span class="today-label" id="topbar-date"></span>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
           <span class="theme-icon">☾</span><span class="theme-label">Dark appearance</span><span class="toggle-track"><span></span></span>
         </button>
         <div class="profile-mini">
-          <span class="avatar" id="profile-avatar">N</span>
+          <span class="topbar-avatar" id="topbar-avatar">N</span>
           <span class="profile-copy"><strong id="profile-name">Nutrify member</strong><small id="profile-role">MEMBER</small></span>
           <button class="icon-button logout-button" id="logout-button" type="button" aria-label="Sign out" title="Sign out">↗</button>
         </div>
       </div>
-    </aside>
-
+    </header>
     <main class="workspace">
-      <header class="topbar">
-        <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation">☰</button>
-        <div class="breadcrumb"><span>MY NUTRIFY</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">OVERVIEW</strong></div>
-        <div class="topbar-right">
-          <span class="today-label" id="topbar-date"></span>
-          <span class="topbar-avatar" id="topbar-avatar">N</span>
-        </div>
-      </header>
       <div class="content">
         <div class="page-heading">
           <div><span class="eyebrow" id="page-eyebrow">YOUR DAILY RHYTHM</span><h1 id="page-title">A fresh start, <em>every day.</em></h1><p id="page-subtitle">A little awareness goes a long way. Here's your day so far.</p></div>
@@ -116,8 +103,17 @@
                 <p>Every mindful choice is a win. Keep going — we're cheering you on.</p>
                 <button class="button button-light" type="button" data-page="foods">Explore foods <span>→</span></button>
               </div>
-              <div class="welcome-art" aria-hidden="true"><div class="art-sun"></div><div class="art-plate"><span>🥑</span><span>🥕</span><span>🥬</span><span>🍅</span></div><div class="art-star art-star-a">✳</div><div class="art-star art-star-b">✳</div></div>
-              <span class="welcome-number">N° 01</span>
+              <div class="food-showcase" id="food-showcase" aria-label="Featured foods"></div>
+              <aside class="hero-food-details">
+                <span class="eyebrow eyebrow-light">A GOOD PICK</span>
+                <h3 id="showcase-name">Fresh from the library</h3>
+                <span class="showcase-category" id="showcase-category">Explore your food choices</span>
+                <div class="showcase-details">
+                  <div><strong id="showcase-calories">—</strong><span>Calories</span></div>
+                  <div><strong id="showcase-protein">—</strong><span>Protein</span></div>
+                  <div><strong id="showcase-carbs">—</strong><span>Carbs</span></div>
+                </div>
+              </aside>
             </article>
             <article class="calorie-card">
               <div class="section-top"><div><span class="eyebrow">YOUR ENERGY</span><h3>Daily calories</h3></div><span class="round-icon">✳</span></div>

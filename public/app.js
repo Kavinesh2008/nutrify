@@ -13,12 +13,6 @@
     selectedFood: null,
     toastTimer: null
   };
-  const pageNames = {
-    overview: 'OVERVIEW',
-    foods: 'FOOD LIBRARY',
-    diary: 'FOOD DIARY',
-    admin: 'ADD A FOOD'
-  };
   const nutrientFields = [
     'servingSize', 'calories', 'protein', 'carbs', 'fats', 'fiber', 'sugar',
     'saturatedFat', 'cholesterol', 'sodium', 'potassium', 'vitaminC',
@@ -120,7 +114,6 @@
     const name = state.user?.name || state.user?.email?.split('@')[0] || 'Nutrify member';
     const initial = name.trim().charAt(0).toUpperCase() || 'N';
     $('#profile-name').textContent = name;
-    $('#profile-avatar').textContent = initial;
     $('#topbar-avatar').textContent = initial;
     $('#profile-role').textContent = state.user?.role === 'admin' ? 'ADMIN' : 'MEMBER';
     $$('.admin-link').forEach(link => { link.hidden = state.user?.role !== 'admin'; });
@@ -146,8 +139,6 @@
     state.page = page;
     $$('.page-view').forEach(view => { view.hidden = view.id !== `${page}-page`; });
     $$('.nav-link').forEach(link => link.classList.toggle('active', link.dataset.page === page));
-    $('#breadcrumb-current').textContent = pageNames[page] || 'OVERVIEW';
-    $('#sidebar').classList.remove('open');
     const headings = {
       overview: ['YOUR DAILY RHYTHM', 'A fresh start, <em>every day.</em>', "A little awareness goes a long way. Here's your day so far."],
       foods: ['A LIBRARY OF GOOD THINGS', 'Find your next <em>favorite.</em>', 'Everyday ingredients and nourishing bites, all in one place.'],
@@ -167,6 +158,7 @@
     try {
       const foods = await request('/api/foods/foods');
       state.foods = Array.isArray(foods) ? foods : [];
+      renderFoodShowcase();
       renderFoods();
       await refreshEntries(localIsoDate());
     } catch (error) {
@@ -271,6 +263,36 @@
     $('#category-filters').innerHTML = categories.map(category => `<button type="button" class="filter-chip${category === state.category ? ' active' : ''}" data-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join('');
   }
 
+  function renderFoodShowcase() {
+    const showcase = $('#food-showcase');
+    const featuredFood = state.foods.find(food => food.image) || state.foods[0];
+    if (!featuredFood) {
+      showcase.innerHTML = '<div class="showcase-empty"><span>✳</span><p>Your food gallery will appear here.</p></div>';
+      $('#showcase-name').textContent = 'Fresh from the library';
+      $('#showcase-category').textContent = 'Add a food to get started';
+      $('#showcase-calories').textContent = '—';
+      $('#showcase-protein').textContent = '—';
+      $('#showcase-carbs').textContent = '—';
+      return;
+    }
+
+    const foods = state.foods.filter(food => food.image).slice(0, 5);
+    const step = Math.min(58, Math.max(32, showcase.clientWidth * 0.15));
+    const offsets = [-2 * step, -step, 0, step, 2 * step];
+    const rotations = [-10, 8, -3, 7, -9];
+    showcase.innerHTML = foods.map((food, index) => `
+      <div class="showcase-card" style="--card-x:${offsets[index]}px;--card-hover-x:${offsets[index] * 1.35}px;--card-rotation:${rotations[index]}deg;--card-delay:${index * 70}ms;--card-layer:${index + 1}">
+        <img src="${escapeHtml(food.image)}" alt="${escapeHtml(food.name)}" loading="lazy">
+        <span>${escapeHtml(food.name)}</span>
+      </div>
+    `).join('');
+    $('#showcase-name').textContent = featuredFood.name || 'Fresh pick';
+    $('#showcase-category').textContent = featuredFood.category || 'From the food library';
+    $('#showcase-calories').textContent = `${displayNumber(featuredFood.calories)} kcal`;
+    $('#showcase-protein').textContent = `${displayNumber(featuredFood.protein)}g`;
+    $('#showcase-carbs').textContent = `${displayNumber(featuredFood.carbs)}g`;
+  }
+
   function renderFoods() {
     if (!$('#food-grid')) return;
     renderFilters();
@@ -290,11 +312,17 @@
     $('#food-grid').innerHTML = foods.map(food => {
       const id = escapeHtml(food._id);
       return `<article class="food-card">
-        <div class="food-image-wrap"><img class="food-image" src="${escapeHtml(food.image || '')}" alt="${escapeHtml(food.name)}" loading="lazy"><span class="food-category">${escapeHtml(food.category || 'Food')}</span><span class="food-calories">${displayNumber(food.calories)} kcal</span></div>
-        <div class="food-card-body"><div class="food-card-title"><h3 title="${escapeHtml(food.name)}">${escapeHtml(food.name)}</h3><span class="food-type">${food.foodType === 'Vegetarian' ? '●' : '◉'} ${escapeHtml(food.foodType || '')}</span></div>
-        <p class="food-serving">Per ${escapeHtml(food.servingSize || 100)} ${escapeHtml(food.servingUnit || 'g')} serving</p>
-        <div class="food-macros"><span class="food-macro">Protein<strong>${displayNumber(food.protein)}g</strong></span><span class="food-macro">Carbs<strong>${displayNumber(food.carbs)}g</strong></span><span class="food-macro">Fats<strong>${displayNumber(food.fats)}g</strong></span></div>
-        <button class="food-card-action" type="button" data-food-id="${id}"><span>Add to today's diary</span><span>＋</span></button></div>
+        <div class="food-image-wrap"><img class="food-image" src="${escapeHtml(food.image || '')}" alt="${escapeHtml(food.name)}" loading="lazy"><span class="food-category">${escapeHtml(food.category || 'Food')}</span></div>
+        <div class="food-card-body">
+          <div class="food-card-title"><h3 title="${escapeHtml(food.name)}">${escapeHtml(food.name)}</h3><span class="food-type">${food.foodType === 'Vegetarian' ? '●' : '◉'} ${escapeHtml(food.foodType || '')}</span></div>
+          <p class="food-serving">Per ${escapeHtml(food.servingSize || 100)} ${escapeHtml(food.servingUnit || 'g')} serving</p>
+          <div class="food-details">
+            <div><strong>${displayNumber(food.calories)}</strong><span>Calories</span></div>
+            <div><strong>${displayNumber(food.protein)}g</strong><span>Protein</span></div>
+            <div><strong>${displayNumber(food.carbs)}g</strong><span>Carbs</span></div>
+          </div>
+          <button class="food-card-action" type="button" data-food-id="${id}"><span>Add to today's diary</span><span>＋</span></button>
+        </div>
       </article>`;
     }).join('');
   }
@@ -395,7 +423,6 @@
   $('#theme-toggle').addEventListener('click', () => {
     applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   });
-  $('#mobile-menu').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
   $('#main-nav').addEventListener('click', event => {
     const button = event.target.closest('[data-page]');
     if (button) navigate(button.dataset.page);
@@ -425,7 +452,6 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       closeTrackModal();
-      $('#sidebar').classList.remove('open');
     }
   });
   document.addEventListener('error', event => {
