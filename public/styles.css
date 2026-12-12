@@ -360,6 +360,87 @@ input::placeholder { color: #a4afa8; }
 }
 @media (max-width: 540px) {
   .auth-screen { padding: 8px; }
+}
+
+/* Make the primary content comfortably readable at normal viewing sizes. */
+  .auth-heading h2 { font-size: 38px; }
+  .auth-heading p, .auth-topline, .text-button { font-size: 17px; }
+  .auth-form label, .admin-fields label, .track-modal label { font-size: 16px; }
+  .auth-form input, .admin-fields input, .admin-fields select, .track-modal input,
+  .search-box input, .date-picker input { font-size: 17px; }
+  .button, .button-soft { font-size: 16px; }
+  .form-feedback, .form-hint, .auth-privacy, .auth-copyright { font-size: 14px; }
+  .topbar { gap: 27px; }
+  .nav-link, .theme-toggle { font-size: 16px; }
+  .today-label, .profile-copy strong { font-size: 15px; }
+  .profile-copy small { font-size: 12px; }
+  .content { padding-top: 46px; }
+  .page-heading h1 { font-size: clamp(40px,4vw,52px); }
+  .page-heading p, .catalog-intro p, .diary-toolbar p, .admin-intro p { font-size: 17px; }
+  .welcome-copy h2 { font-size: clamp(34px,3.2vw,42px); }
+  .welcome-copy p { font-size: 17px; }
+  .hero-food-details h3 { font-size: 25px; }
+  .showcase-category, .showcase-details span { font-size: 15px; }
+  .showcase-details strong { font-size: 20px; }
+  .section-top h3, .diary-list-card h3 { font-size: 21px; }
+  .ring-center strong { font-size: 31px; }
+  .ring-center span, .calorie-legend span, .calorie-legend strong,
+  .card-footnote, .empty-note p, .macro-footer { font-size: 14px; }
+  .macro-name, .macro-row strong, .macro-footer strong { font-size: 15px; }
+  .today-entry strong, .today-entry b, .inline-link { font-size: 14px; }
+  .today-entry small { font-size: 13px; }
+  .catalog-intro h2, .diary-toolbar h2, .admin-intro h2 { font-size: 36px; }
+  .catalog-count strong { font-size: 36px; }
+  .search-box input { font-size: 17px; }
+  .filter-chip { min-height: 44px; font-size: 15px; }
+  .food-card-title h3 { font-size: clamp(19px,1.7vw,23px); }
+  .food-type { font-size: 13px; }
+  .food-serving { font-size: 15px; }
+  .food-details strong { font-size: 20px; }
+  .food-details span { font-size: 13px; }
+  .food-card-action { font-size: 15px; }
+  .food-category { font-size: 13px; }
+  .diary-summary strong { font-size: 32px; }
+  .diary-summary strong small { font-size: 14px; }
+  .diary-entry-copy strong, .diary-entry-nutrition strong { font-size: 16px; }
+  .diary-entry-copy span, .diary-entry-nutrition span { font-size: 13px; }
+  .date-picker { font-size: 13px; }
+  .form-section-title strong { font-size: 17px; }
+  .form-section-title small { font-size: 14px; }
+  .nutrition-fields label span { font-size: 13px; }
+  .workspace-footer { font-size: 12px; }
+  .toast { font-size: 15px; }
+
+  @media (max-width: 1050px) {
+    .topbar { gap: 15px; }
+    .nav-link { font-size: 15px; }
+  }
+  @media (max-width: 760px) {
+    .content { padding-top: 34px; }
+    .page-heading h1 { font-size: clamp(35px,6vw,43px); }
+    .page-heading p, .catalog-intro p, .diary-toolbar p, .admin-intro p { font-size: 16px; }
+    .welcome-copy h2 { font-size: 34px; }
+    .welcome-copy p { font-size: 16px; }
+    .nav-link { font-size: 15px; }
+    .food-card-title h3 { font-size: 20px; }
+  }
+  @media (max-width: 540px) {
+    .content { padding: 28px 16px 22px; }
+    .page-heading h1 { font-size: 33px; }
+    .page-heading p, .catalog-intro p, .diary-toolbar p, .admin-intro p { font-size: 15px; }
+    .welcome-copy h2 { font-size: 29px; }
+    .welcome-copy p { font-size: 15px; }
+    .nav-link { font-size: 14px; }
+    .food-card-title h3 { font-size: 17px; }
+    .food-type { font-size: 11px; }
+    .food-serving { font-size: 13px; }
+    .food-details strong { font-size: 16px; }
+    .food-details span { font-size: 11px; }
+    .food-card-action { font-size: 13px; }
+    .diary-entry-copy strong, .diary-entry-nutrition strong { font-size: 14px; }
+    .diary-entry-copy span, .diary-entry-nutrition span { font-size: 12px; }
+  }
+@media (max-width: 540px) {
   .auth-story { min-height: 255px; }
   .story-copy h1 { font-size: 34px; }
   .story-copy > p { max-width: 235px; }
@@ -449,4 +530,63 @@ input::placeholder { color: #a4afa8; }
   .food-serving { font-size: clamp(9px, 2.5vw, 11px); }
   .food-type { font-size: 9px; }
   .workspace-footer { font-size: 8px; }
+}
+
+/* Final type scale: readable headings and controls across desktop and mobile. */
+.auth-heading h2 { font-size: 38px; }
+.auth-heading p, .auth-topline, .text-button { font-size: 17px; }
+.auth-form label, .admin-fields label, .track-modal label { font-size: 16px; }
+.auth-form input, .admin-fields input, .admin-fields select, .track-modal input,
+.search-box input, .date-picker input { font-size: 17px; }
+.button, .button-soft { font-size: 16px; }
+.form-feedback, .form-hint, .auth-privacy, .auth-copyright { font-size: 14px; }
+.nav-link, .theme-toggle { font-size: 16px; }
+.content { padding-top: 46px; }
+.page-heading h1 { font-size: clamp(40px, 4vw, 52px); }
+.page-heading p, .catalog-intro p, .diary-toolbar p, .admin-intro p,
+.welcome-copy p { font-size: 17px; }
+.welcome-copy h2 { font-size: clamp(34px, 3.2vw, 42px); }
+.hero-food-details h3 { font-size: 25px; }
+.showcase-category, .showcase-details span { font-size: 15px; }
+.showcase-details strong { font-size: 20px; }
+.section-top h3, .diary-list-card h3 { font-size: 21px; }
+.catalog-intro h2, .diary-toolbar h2, .admin-intro h2 { font-size: 36px; }
+.filter-chip { min-height: 44px; font-size: 15px; }
+.food-card-title h3 { font-size: clamp(19px, 1.7vw, 23px); }
+.food-type, .food-category { font-size: 13px; }
+.food-serving { font-size: 15px; }
+.food-details strong { font-size: 20px; }
+.food-details span { font-size: 13px; }
+.food-card-action { font-size: 15px; }
+.diary-entry-copy strong, .diary-entry-nutrition strong { font-size: 16px; }
+.diary-entry-copy span, .diary-entry-nutrition span { font-size: 13px; }
+.workspace-footer { font-size: 12px; }
+.toast { font-size: 15px; }
+
+@media (max-width: 760px) {
+  .content { padding-top: 34px; }
+  .page-heading h1 { font-size: clamp(35px, 6vw, 43px); }
+  .page-heading p, .catalog-intro p, .diary-toolbar p, .admin-intro p,
+  .welcome-copy p { font-size: 16px; }
+  .welcome-copy h2 { font-size: 34px; }
+  .nav-link { font-size: 15px; }
+  .food-card-title h3 { font-size: 20px; }
+}
+
+@media (max-width: 540px) {
+  .content { padding: 28px 16px 22px; }
+  .page-heading h1 { font-size: 33px; }
+  .page-heading p, .catalog-intro p, .diary-toolbar p, .admin-intro p,
+  .welcome-copy p { font-size: 15px; }
+  .welcome-copy h2 { font-size: 29px; }
+  .nav-link { font-size: 13px; }
+  .food-card-title h3 { font-size: 17px; }
+  .food-type { font-size: 11px; }
+  .food-serving { font-size: 13px; }
+  .food-details strong { font-size: 16px; }
+  .food-details span { font-size: 12px; }
+  .food-card-action { font-size: 13px; }
+  .diary-entry-copy strong, .diary-entry-nutrition strong { font-size: 14px; }
+  .diary-entry-copy span, .diary-entry-nutrition span { font-size: 12px; }
+  .workspace-footer { font-size: 10px; }
 }
