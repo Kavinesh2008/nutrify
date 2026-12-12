@@ -1,6 +1,7 @@
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
+const path = require('path');
 
 //Getting route configs
 const userRoutes = require('./Routes/userRoutes');
@@ -12,8 +13,15 @@ const app = express();
 
 //Appling middlewares and security to all routes
 app.use(express.json());
-app.use(helmet());
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            imgSrc: ["'self'", 'data:', 'https:']
+        }
+    }
+}));
 app.use(cors());
+app.use(express.static(path.join(__dirname, 'public')));
 
 //Routes
 app.use('/api/users',userRoutes);
